@@ -1,5 +1,7 @@
 # 🛠️ SWISS Multi-Tool Manager
 
+<img width="400" height="345" alt="screenshot-2026-11-28_19-32-17" src="https://github.com/user-attachments/assets/0d05cf01-4a7f-4158-b18d-bbb2607e560c" />
+
 **Швейцарский нож для вашего терминала.** 
 Единый Bash-скрипт, который объединяет в себе несколько полезных утилит для работы с файловой системой. Больше не нужно вспоминать сложные флаги `find` или `chmod` — всё интуитивно понятно и собрано в одном месте.
 
@@ -34,3 +36,4 @@
 1. Клонируйте репозиторий:
    ```bash
    git clone https://github.com/Roflostroy/SWISS.git
+
