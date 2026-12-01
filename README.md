@@ -1,11 +1,52 @@
-# 🛠️ SWISS Multi-Tool Manager
+#  SWISS Multi-Tool Manager
 
-<img width="400" height="345" alt="screenshot-2026-11-28_19-32-17" src="https://github.com/user-attachments/assets/0d05cf01-4a7f-4158-b18d-bbb2607e560c" />
+<img width="379" height="341" alt="screenshot-2026-12-01_15-32-44" src="https://github.com/user-attachments/assets/f9668713-527b-4b60-a0f2-0a6649596909" />
+
+
+**ENGLISH**
+
+# Swiss Army Knife for Your Terminal
+
+A single Bash script that combines several useful file-system utilities. No more remembering complex `find` or `chmod` flags — everything is intuitive and collected in one place.
+
+##  Features (Modules)
+
+The project consists of three independent modules accessible through the main menu:
+
+### 1. Rights Manager (Permission Management)
+*   Built-in cheat sheet for the main numeric permission codes (777, 755, 700, etc.) with plain-language explanations.
+*   Quickly apply access permissions (`chmod`).
+*   Supports both individual files and directories (recursive permission application via `-R`).
+
+### 2. Hex Viewer (Hex Viewing)
+*   View file contents in hexadecimal format.
+*   Automatic detection of file encoding and conversion to UTF-8 for correct text display (using `iconv`).
+*   Output with offsets, hex code, and text representation.
+
+### 3. File Search
+A convenient wrapper around the `find` utility. Allows searching for files and directories by:
+*   **Name** (`file`).
+*   **Extension** (`ext`).
+*   **Modification time** (`time`) — within the last N days or after a specific date.
+*   **Size** (`size`) — in `find` format (`+10M`, `-1G`, `1024c`).
+*   **Permissions** (`perm`) — in `find` format (`644`, `755`).
+
+---
+
+## 🚀 Installation and Launch
+
+The project requires no dependency installation (standard Linux utilities are used).
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Roflostroy/SWISS.git
+   ```
+**РУССКИЙ**
 
 **Швейцарский нож для вашего терминала.** 
 Единый Bash-скрипт, который объединяет в себе несколько полезных утилит для работы с файловой системой. Больше не нужно вспоминать сложные флаги `find` или `chmod` — всё интуитивно понятно и собрано в одном месте.
 
-## 📌 Возможности (Модули)
+##  Возможности (Модули)
 
 Проект состоит из трёх независимых модулей, доступных через главное меню:
 
@@ -29,7 +70,7 @@
 
 ---
 
-## 🚀 Установка и запуск
+##  Установка и запуск
 
 Проект не требует установки зависимостей (используются стандартные утилиты Linux).
 
