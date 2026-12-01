@@ -3,7 +3,7 @@
 #                   SWISS Multi-Tool Manager
 # ============================================================
 
-# ---------------------- WELCOME (показывается один раз) ----------------------
+# ---------------------- WELCOME (shown once) ----------------------
 show_welcome() {
     echo -e "\033[0;36m"
     cat <<'BANNER'
@@ -24,18 +24,18 @@ main_menu() {
         echo -e "\033[0;34m════════════════════════════════════════\033[0m"
         echo -e "          \033[1;37mSWISS — Main Menu\033[0m"
         echo -e "\033[0;34m════════════════════════════════════════\033[0m"
-        echo -e "  \033[0;32m1\033[0m) Rights Manager  (управление правами)"
-        echo -e "  \033[0;32m2\033[0m) Hex Viewer      (просмотр файла в hex)"
-        echo -e "  \033[0;32m3\033[0m) File Search     (поиск файлов)"
-        echo -e "  \033[0;31m0\033[0m) Выход"
+        echo -e "  \033[0;32m1\033[0m) Rights Manager  (manage permissions)"
+        echo -e "  \033[0;32m2\033[0m) Hex Viewer      (view file in hex)"
+        echo -e "  \033[0;32m3\033[0m) File Search     (search for files)"
+        echo -e "  \033[0;31m0\033[0m) Exit"
         echo -e "\033[0;34m════════════════════════════════════════\033[0m"
-        read -p "Выберите программу: " swiss_choice
+        read -p "Select a program: " swiss_choice
         case "$swiss_choice" in
             1) rights_manager ;;
             2) hex_viewer ;;
             3) file_search ;;
-            0) echo "Выход из SWISS."; exit 0 ;;
-            *) echo "Неверный выбор."; sleep 1 ;;
+            0) echo "Exiting SWISS."; exit 0 ;;
+            *) echo "Invalid choice."; sleep 1 ;;
         esac
     done
 }
@@ -60,62 +60,62 @@ while true;
                                         |___/
 EOF
        echo -e "${BLUE}════════════════════════════════════════${NC}"
-    echo -e "$          Основное меню"
+    echo -e "$          Main Menu"
     echo -e "${BLUE}════════════════════════════════════════${NC}"
-        echo -e "  ${GREEN}help${NC}    - справка по правам"
-    echo -e "  ${YELLOW}request${NC} - изменить права файла"
-    echo -e "  ${RED}exit${NC}    - выход"
+        echo -e "  ${GREEN}help${NC}    - permissions help"
+    echo -e "  ${YELLOW}request${NC} - change file permissions"
+    echo -e "  ${RED}exit${NC}    - exit"
     echo -e "${BLUE}════════════════════════════════════════${NC}"
     read message
     if [[ "$message" == "help" ]];
     then
     echo -e "############################################################################################################################################################################################"
-    echo "Справка:"
+    echo "Help:"
     echo -e "
-     ${GREEN} 777 Полные права (rwx)	Полные права (rwx)	rwxrwxrwx	Абсолютный доступ для всех. Любой пользователь системы может читать, изменять и удалять этот объект. Крайне небезопасно для боевых серверов.${NC}
+     ${GREEN} 777 Full permissions (rwx)	Full permissions (rwx)	rwxrwxrwx	Absolute access for everyone. Any system user can read, modify, and delete this object. Extremely insecure for production servers.${NC}
     "
     echo -e "
-    ${GREEN} 766	Чтение и запись (rw-)	Чтение и запись (rw-)	rwxr--w--w	Все могут править, но не запускать. Группа и мир могут редактировать файлы, но запустить скрипт или открыть папку может только владелец.${NC}
+    ${GREEN} 766	Read and write (rw-)	Read and write (rw-)	rwxr--w--w	Everyone can edit but not execute. The group and world can edit files, but only the owner can run a script or open a directory.${NC}
     "
     echo -e "
-    ${GREEN} 755	Чтение и запуск (r-x)	Чтение и запуск (r-x)	rwxr-xr-x	Стандарт для сайтов и скриптов. Владелец меняет код, а веб-сервер (Nginx/Apache) и пользователи могут его исполнять.${NC}
+    ${GREEN} 755	Read and execute (r-x)	Read and execute (r-x)	rwxr-xr-x	Standard for websites and scripts. The owner modifies the code, while the web server (Nginx/Apache) and users can execute it.${NC}
     "
     echo -e "
-    ${GREEN} 744	Только чтение (r--)	Только чтение (r--)	rwxr--r--	Просмотр без запуска. Владелец может запускать скрипт, а остальные могут только посмотреть его исходный код.${NC}
+    ${GREEN} 744	Read only (r--)	Read only (r--)	rwxr--r--	View without execution. The owner can run the script, while others can only view its source code.${NC}
     "
     echo -e "
-   ${GREEN} 775	Полные права (rwx)	Чтение и запуск (r-x)	rwxrwxr-x	Командная разработка. Вы и коллеги из вашей группы можете полноценно кодить, остальные — только запускать продукт.${NC}
+   ${GREEN} 775	Full permissions (rwx)	Read and execute (r-x)	rwxrwxr-x	Team development. You and your colleagues from your group can fully code, while others can only run the product.${NC}
     "
     echo -e "
-    ${GREEN} 770	Полные права (rwx)	Доступа нет (---)	rwxrwx---	Приватный проект группы. Посторонние пользователи вообще не имеют доступа к файлу или папке.${NC}
+    ${GREEN} 770	Full permissions (rwx)	No access (---)	rwxrwx---	Private group project. Unauthorized users have no access to the file or directory at all.${NC}
     "
     echo -e "
-    ${GREEN} 750	Чтение и запуск (r-x)	Доступа нет (---)	rwxr-x---	Контроль группы. Коллеги могут использовать и читать файлы, чужие — полностью изолированы.${NC}
+    ${GREEN} 750	Read and execute (r-x)	No access (---)	rwxr-x---	Group control. Colleagues can use and read files, outsiders are completely isolated.${NC}
     "
     echo -e "
-    ${GREEN} 700	Доступа нет (---)	Доступа нет (---)	rwx------	Максимальная приватность. Файл или каталог доступен исключительно вам. Идеально для личных скриптов автоматизации.${NC}
+    ${GREEN} 700	No access (---)	No access (---)	rwx------	Maximum privacy. The file or directory is accessible only to you. Ideal for personal automation scripts.${NC}
     "
     echo "############################################################################################################################################################################################"
     fi
     if [[ "$message" == "request" ]];
     then
-    echo -e "${GREEN} Введите название файла ( если он находится в этой же директории ) или его путь ${NC}"
+    echo -e "${GREEN} Enter the file name ( if it is in the same directory ) or its path ${NC}"
     read file
-    echo -e "${GREEN} Введите цифровой код прав${NC}"
+    echo -e "${GREEN} Enter the numeric permission code${NC}"
     read request
        if [[ -f "$file" ]];
     then
         chmod "$request" "$file"
-        echo -e "${GREEN} Права $request для файла $file успешно установлены!${NC}"
+        echo -e "${GREEN} Permissions $request for file $file have been set successfully!${NC}"
         ls -l "$file"
     elif [[ -d "$file" ]];
     then
         chmod -R "$request" "$file"
-        echo -e "${GREEN} Права $request для директории $file и её содержимого успешно установлены!${NC}"
+        echo -e "${GREEN} Permissions $request for directory $file and its contents have been set successfully!${NC}"
         ls -ld "$file"
         ls -l "$file"
     else
-        echo -e "${RED} Ошибка: '$file' не найден (ни файл, ни директория).${NC}"
+        echo -e "${RED} Error: '$file' not found (neither file nor directory).${NC}"
     fi
     fi
     if [[ "$message" == "exit" ]];
@@ -129,9 +129,9 @@ EOF
 #                     2) HEX VIEWER
 # ============================================================
 hex_viewer() {
-echo "Введите название файла";
+echo "Enter the file name";
 read -r file;
-if [ -e "$file" ]; #НАЗВАНИЕ HEXVIEWER
+if [ -e "$file" ]; #HEXVIEWER NAME
 then
     encoding_now=$(file --mime-encoding -b "$file")
 
@@ -157,7 +157,7 @@ then
 
     rm -f "$file.tmp" "$file.chunk"
 else
-    echo "Файл не найден"
+    echo "File not found"
 fi
 }
 
@@ -174,118 +174,118 @@ echo "█         █ █     █   █ █  █  █     █   █ "
 echo "█     ████  █████ █   █ █   █  ███  █   █ "
 echo " "
 echo "============================================================================="
-    echo "Введите, что хотите сделать"
+    echo "Enter what you want to do"
     echo "Help"
     echo "Search"
     echo "Clear"
-    echo "exit - вернуться в главное меню SWISS"
+    echo "exit - return to the SWISS main menu"
     read choice
            if [[ "$choice" == "Help" ]]; then
         echo "============================================================================="
-        echo "                              СПРАВКА"
+        echo "                              HELP"
         echo "============================================================================="
-        echo "Доступные команды главного меню:"
+        echo "Available main menu commands:"
         echo ""
-        echo "  Help    - показать эту справку"
-        echo "  Search  - перейти в меню поиска файлов"
-        echo "  Clear   - очистить экран"
-        echo "  exit    - вернуться в главное меню SWISS"
+        echo "  Help    - show this help"
+        echo "  Search  - go to the file search menu"
+        echo "  Clear   - clear the screen"
+        echo "  exit    - return to the SWISS main menu"
         echo ""
-        echo "Команды поиска после ввода Search:"
+        echo "Search commands after entering Search:"
         echo ""
-        echo "  file - поиск  по имени"
-        echo "         Пример: введите file, затем name.txt"
+        echo "  file - search by name"
+        echo "         Example: enter file, then name.txt"
         echo ""
-        echo "  ext  - поиск  по расширению"
-        echo "         Пример: введите ext, затем txt"
+        echo "  ext  - search by extension"
+        echo "         Example: enter ext, then txt"
         echo ""
-        echo "  time - поиск изменённых за последние N дней"
-        echo "         Пример: введите time, затем 7"
+        echo "  time - search for files modified within the last N days"
+        echo "         Example: enter time, then 7"
         echo ""
-        echo "  size - поиск по размеру в формате команды find"
-        echo "         Примеры: +10M — больше 10 МБ"
-        echo "                  -1G  — меньше 1 ГБ"
-        echo "                  1024c — ровно 1024 байта"
+        echo "  size - search by size in find command format"
+        echo "         Examples: +10M — larger than 10 MB"
+        echo "                   -1G  — smaller than 1 GB"
+        echo "                   1024c — exactly 1024 bytes"
         echo ""
-        echo "  perm - поиск по правам доступа в формате find"
-        echo "         Примеры: 644, 755, -u+w"
+        echo "  perm - search by access permissions in find format"
+        echo "         Examples: 644, 755, -u+w"
         echo ""
-        echo "Важно:"
-        echo "  - Команды Help, Search, Clear и exit вводятся с заглавной/маленькой буквы как показано."
-        echo "  - Поиск выполняется по всей файловой системе /."
-        echo "  - Ошибки доступа скрываются благодаря 2>/dev/null."
-        echo "  - Для остановки скрипта нажмите Ctrl+C."
+        echo "Important:"
+        echo "  - Commands Help, Search, Clear and exit are entered with the capitalization shown."
+        echo "  - Search is performed across the entire file system /."
+        echo "  - Access errors are hidden thanks to 2>/dev/null."
+        echo "  - To stop the script, press Ctrl+C."
         echo "============================================================================="
     fi
     if  [[ "$choice" == "Search" ]];
     then
         echo "============================================================================"
-        echo "Введите, поиск чего вы хотите сделать"
-        echo "file - название"
-        echo "ext - расширение"
-        echo "time -  время изменения (За сколько дней)"
-        echo "size - Размер "
-        echo "perm - Права доступа"
+        echo "Enter what you want to search for"
+        echo "file - name"
+        echo "ext - extension"
+        echo "time - modification time (within how many days)"
+        echo "size - Size"
+        echo "perm - Access permissions"
         read file
         if [[ "$file" == "file" ]];
         then
-        echo "Введите имя"
+        echo "Enter name"
         read name
-        echo "Файлы: "
+        echo "Files: "
         find / -type f -iname "$name" 2>/dev/null
-        echo "Каталоги: "
+        echo "Directories: "
         find / -type d -iname "$name" 2>/dev/null
         echo "============================================================================"
         fi
         if [[ "$file" == "ext" ]];
         then
-        echo "Введи расширение"
+        echo "Enter extension"
         read ext
         find / -type f -iname "*.$ext" 2>/dev/null
         echo "============================================================================"
         fi
         if [[ "$file" == "time" ]];
         then
-			echo "Введите, какие рамки хотите выбрать: "
-			echo "day - в днях, date - от даты"
+			echo "Enter which range you want to choose: "
+			echo "day - in days, date - from a date"
   		    read time
         		if [[ "$time" == "day" ]];
         		then
-        		echo "Введите время в днях"
+        		echo "Enter time in days"
         		read time
-        		echo "Файлы: "
+        		echo "Files: "
         		find / -type f -mtime -$time 2>/dev/null
-        		echo "Каталоги: "
+        		echo "Directories: "
         		find / -type d -mtime -$time 2>/dev/null
         		fi
         		if [[ "$time" == "date"   ]];
         		then
-        		echo "Введите дату, после которой пойдет отсчет"
+        		echo "Enter the date from which to start counting"
         		read time
-        		 echo "Файлы, изменённые после $time:"
+        		 echo "Files modified after $time:"
                 find / -type f -newermt "$time" 2>/dev/null
-                echo "Каталоги, изменённые после $time:"
+                echo "Directories modified after $time:"
                 find / -type d -newermt "$time" 2>/dev/null
                 fi
         echo "============================================================================"
         fi
         if [[ "$file" == "size" ]];
         then
-        echo "Введите размер"
+        echo "Enter size"
         read size
-        echo "Файлы: "
+        echo "Files: "
         find / -type f -size "$size" 2>/dev/null
-        echo "Каталоги: "
+        echo "Directories: "
         find / -type  d -size "$size" 2>/dev/null
         echo "============================================================================"
         fi
         if [[ "$file" == "perm" ]];
         then
-        echo "Введите код прав доступа"
+        echo "Enter permission code"
         read perm
-        echo "Файлы: "
+        echo "Files: "
         find / -type f -perm "$perm" 2>/dev/null
-        echo "Каталоги: "
+        echo "Directories: "
         find / -type d -perm "$perm" 2>/dev/null
         echo "============================================================================"
         fi  	
@@ -302,6 +302,6 @@ done
 }
 
 # ============================================================
-#                       ЗАПУСК
+#                      LAUNCH
 # ============================================================
 main_menu
