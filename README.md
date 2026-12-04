@@ -30,6 +30,7 @@ A convenient wrapper around the `find` utility. Allows searching for files and d
 *   **Modification time** (`time`) — within the last N days or after a specific date.
 *   **Size** (`size`) — in `find` format (`+10M`, `-1G`, `1024c`).
 *   **Permissions** (`perm`) — in `find` format (`644`, `755`).
+*   **Empty** - Searching for empty files
 
 ---
 
@@ -67,6 +68,7 @@ The project requires no dependency installation (standard Linux utilities are us
 *   **Времени изменения** (`time`) — за последние N дней или после конкретной даты.
 *   **Размеру** (`size`) — в формате `find` (+10M, -1G, 1024c).
 *   **Правам доступа** (`perm`) — в формате `find` (644, 755).
+*   **Пустым файлам** - поиск пустых файлов и каталогов
 
 ---
 
