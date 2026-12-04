@@ -226,6 +226,7 @@ echo "==========================================================================
         echo "time - modification time (within how many days)"
         echo "size - Size"
         echo "perm - Access permissions"
+        echo "empty - Searching for empty files"
         read file
         if [[ "$file" == "file" ]];
         then
@@ -288,7 +289,14 @@ echo "==========================================================================
         echo "Directories: "
         find / -type d -perm "$perm" 2>/dev/null
         echo "============================================================================"
-        fi  	
+        fi
+        if [[ "$file" == "empty" ]];
+        then
+        echo "Files: "
+        find / path -type f -empty 2>/dev/null
+        echo "DIrectories: "
+        find / path -type d -empty 2>/dev/null
+        fi 	
     fi
     if [[ "$choice" == 'Clear' ]];
     then
