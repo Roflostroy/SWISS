@@ -129,6 +129,14 @@ EOF
 #                     2) HEX VIEWER
 # ============================================================
 hex_viewer() {
+    echo -e '\
+#     #  #######  #     #\n\
+#     #  #         #   # \n\
+#     #  #          # #  \n\
+#######  #####       #   \n\
+#     #  #          # #  \n\
+#     #  #         #   # \n\
+#     #  #######  #     #'
 echo "Enter the file name";
 read -r file;
 if [ -e "$file" ]; #HEXVIEWER NAME
@@ -248,7 +256,7 @@ echo "==========================================================================
         if [[ "$file" == "time" ]];
         then
 			echo "Enter which range you want to choose: "
-			echo "day - in days, date - from a date"
+			echo "day - in days, date - from a date, range - from one date to another"
   		    read time
         		if [[ "$time" == "day" ]];
         		then
@@ -267,6 +275,17 @@ echo "==========================================================================
                 find / -type f -newermt "$time" 2>/dev/null
                 echo "Directories modified after $time:"
                 find / -type d -newermt "$time" 2>/dev/null
+                fi
+                if [[ "$time" == "range" ]];
+                then
+                echo "Enter start date"
+                read start
+                echo "Enter end date"
+                read end
+                echo "Files modified from $start to $end:"
+                find / -type f -newermt "$start" ! -newermt "$end" 2>/dev/null
+                echo "Directories modified from $start to $end:"
+                find / -type d -newermt "$start" ! -newermt "$end" 2>/dev/null
                 fi
         echo "============================================================================"
         fi
